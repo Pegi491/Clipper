@@ -1,4 +1,4 @@
-# SURF
+# Clipper
 
 A web browser for macOS with a vertical tab sidebar, built on WebKit.
 
@@ -12,6 +12,6 @@ No account is needed to download or use it.
 
 ## Download
 
-Get the latest `.dmg` from [Releases](https://github.com/Pegi491/SURF/releases/latest),
-open it and drag SURF to Applications. Requires macOS 15.4 or later (Apple silicon or Intel).
+Get the latest `.dmg` from [Releases](https://github.com/Pegi491/Clipper/releases/latest),
+open it and drag Clipper to Applications. Requires macOS 15.4 or later (Apple silicon or Intel).
 Builds are signed with Developer ID and notarized by Apple.
