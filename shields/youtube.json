@@ -1,5 +1,5 @@
 {
-  "version": 2026121001,
+  "version": 2026121101,
   "adKeys": ["adPlacements", "adSlots", "playerAds", "adBreakHeartbeatParams", "adBreakParams"],
   "adRenderers": [
     "adSlotRenderer", "displayAdRenderer", "promotedSparklesWebRenderer", "promotedVideoRenderer",
@@ -33,5 +33,5 @@
   ],
   "abnormalityMarkers": ["onAbnormalityDetected"],
   "removedInlineScripts": ["window,\"fetch\""],
-  "stallSeconds": 2
+  "stallSeconds": 15
 }
