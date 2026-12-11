@@ -1,0 +1,44 @@
+# Keeps shields/youtube.json, which Clipper downloads every six hours, in step with uBlock
+# Origin's YouTube filters. A failed run (uBlock changed how it does this) opens a bug in the
+# feedback repository, once until it's closed; FEEDBACK_TOKEN may write that repository's issues.
+name: Sync YouTube rules
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read uBlock Origin's YouTube rules
+        id: sync
+        run: |
+          result=$(python3 scripts/sync-youtube-rules.py shields/youtube.json)
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+      - name: Publish new rules
+        if: steps.sync.outputs.result == 'updated'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add shields/youtube.json
+          git commit -m "YouTube rules $(python3 -c 'import json; print(json.load(open("shields/youtube.json"))["version"])')"
+          git push
+      - name: Report a failed sync as a bug
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.FEEDBACK_TOKEN }}
+          TITLE: "YouTube rules stopped syncing from uBlock Origin"
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open=$(gh issue list -R Pegi491/clipper-feedback --state open --search "\"$TITLE\" in:title" --json number --jq length)
+          if [ "$open" = "0" ]; then
+            gh issue create -R Pegi491/clipper-feedback --label bug --title "$TITLE" --body "The scheduled sync couldn't read uBlock Origin's YouTube rules, so Clipper keeps the last rules it has. uBlock probably changed how it does this; \`scripts/sync-youtube-rules.py\` needs updating.
+
+          Failed run: $RUN"
+          fi

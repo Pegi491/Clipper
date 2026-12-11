@@ -1,0 +1,37 @@
+{
+  "version": 2026121001,
+  "adKeys": ["adPlacements", "adSlots", "playerAds", "adBreakHeartbeatParams", "adBreakParams"],
+  "adRenderers": [
+    "adSlotRenderer", "displayAdRenderer", "promotedSparklesWebRenderer", "promotedVideoRenderer",
+    "compactPromotedVideoRenderer", "searchPyvRenderer", "bannerPromoRenderer", "statementBannerRenderer",
+    "actionCompanionAdRenderer", "inFeedAdLayoutRenderer", "adActionInterstitialRenderer",
+    "playerLegacyDesktopWatchAdsRenderer", "companionSlotRenderer", "brandVideoShelfRenderer",
+    "brandVideoSingletonRenderer"
+  ],
+  "hiddenSelectors": [
+    "#masthead-ad", "ytd-ad-slot-renderer", "ytd-in-feed-ad-layout-renderer",
+    "ytd-banner-promo-renderer", "ytd-statement-banner-renderer", "ytd-promoted-sparkles-web-renderer",
+    "ytd-promoted-video-renderer", "ytd-compact-promoted-video-renderer", "ytd-display-ad-renderer",
+    "ytd-search-pyv-renderer", "ytd-player-legacy-desktop-watch-ads-renderer", "ytd-action-companion-ad-renderer",
+    "ytd-rich-item-renderer:has(ytd-ad-slot-renderer)", "ytd-rich-section-renderer:has(ytd-statement-banner-renderer)",
+    ".ytp-ad-module", ".video-ads", ".ytp-ad-overlay-container", ".ytp-ad-image-overlay",
+    "#toast:has(> #text-container > yt-formatted-string#text.yt-notification-action-renderer)"
+  ],
+  "tokens": {
+    "watch": ["channel", "oaeb", "eafg"],
+    "embed": ["channel", "eafg"]
+  },
+  "tokenEdits": [
+    { "token": "channel", "requestKey": "attestationRequest", "path": "context.client", "clientName": "WEB", "merge": { "clientScreen": "CHANNEL" } },
+    { "token": "oaeb", "requestKey": "attestationRequest", "path": "", "merge": { "params": "oAEBogYBLg" } },
+    { "token": "eafg", "requestKey": "attestationRequest", "path": "", "merge": { "params": "eAFgAQ" } },
+    { "token": "channel", "requestKey": "serializedThirdPartyEmbedConfig", "path": "context.client", "clientName": "WEB_EMBEDDED_PLAYER", "merge": { "clientScreen": "CHANNEL" } },
+    { "token": "eafg", "requestKey": "serializedThirdPartyEmbedConfig", "path": "", "merge": { "params": "eAFgAQ" } }
+  ],
+  "timers": [
+    { "delay": 17000, "factor": 0.001, "nativeOnly": true }
+  ],
+  "abnormalityMarkers": ["onAbnormalityDetected"],
+  "removedInlineScripts": ["window,\"fetch\""],
+  "stallSeconds": 2
+}
